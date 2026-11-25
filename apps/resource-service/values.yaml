@@ -1,6 +1,6 @@
 image:
   repository: ghcr.io/dynamic-web-system/resource-service
-  tag: latest
+  tag: 73dffb549906aab023bd55f6364678b011c9868b
 env:
   DB_SCHEMA: resources
   KEYCLOAK_URL: http://keycloak:8080/auth
