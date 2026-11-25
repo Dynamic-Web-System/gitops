@@ -1,0 +1,49 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: keycloak
+  namespace: app
+spec:
+  replicas: 1
+  selector:
+    matchLabels:
+      app: keycloak
+  template:
+    metadata:
+      labels:
+        app: keycloak
+    spec:
+      containers:
+        - name: keycloak
+          image: quay.io/keycloak/keycloak:26.0   # image officielle ; vérifier/épingler le tag exact
+          args: ["start"]
+          ports:
+            - { name: http, containerPort: 8080 }
+          env:
+            - { name: KC_DB, value: postgres }
+            - { name: KC_DB_URL, value: "jdbc:postgresql://pg-rw:5432/app" }
+            - { name: KC_DB_SCHEMA, value: keycloak }
+            - name: KC_DB_USERNAME
+              valueFrom: { secretKeyRef: { name: pg-app, key: username } }
+            - name: KC_DB_PASSWORD
+              valueFrom: { secretKeyRef: { name: pg-app, key: password } }
+            - { name: KC_HTTP_RELATIVE_PATH, value: /auth }   # le routage Ingress /auth n'a donc pas besoin de strip
+            - { name: KC_HTTP_ENABLED, value: "true" }        # TLS terminé par Traefik
+            - { name: KC_PROXY_HEADERS, value: xforwarded }
+            - { name: KC_HOSTNAME_STRICT, value: "false" }
+          envFrom:
+            - secretRef:
+                name: keycloak-admin   # KC_BOOTSTRAP_ADMIN_USERNAME / KC_BOOTSTRAP_ADMIN_PASSWORD
+          startupProbe:
+            tcpSocket: { port: 8080 }
+            periodSeconds: 10
+            failureThreshold: 30       # jusqu'à 5 min pour le premier démarrage
+          readinessProbe:
+            tcpSocket: { port: 8080 }
+            periodSeconds: 10
+          livenessProbe:
+            tcpSocket: { port: 8080 }
+            periodSeconds: 20
+          resources:
+            requests: { cpu: 250m, memory: 512Mi }
+            limits: { memory: 1Gi }

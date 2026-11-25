@@ -1,0 +1,24 @@
+replicaCount: 2
+
+image:
+  repository: ghcr.io/dynamic-web-system/changeme
+  tag: latest              # écrasé par le CI dans apps/<service>/values.yaml
+  pullPolicy: IfNotPresent
+imagePullSecrets: []       # ex. [{name: ghcr}] si les paquets GHCR sont privés
+
+containerPort: 8000
+env: {}                    # variables en clair (clé: valeur)
+envFromSecret: ""          # nom d'un Secret dont toutes les clés deviennent des variables
+probePath: /healthz
+
+resources:
+  requests: { cpu: 50m, memory: 64Mi }
+  limits: { cpu: 250m, memory: 256Mi }
+
+ingress:
+  enabled: false
+  className: ""            # laisser vide pour la classe par défaut (Traefik)
+  host: app.group-17-m7011e-ltu.se
+  path: /                  # préfixe public, retiré par Traefik avant d'atteindre le service
+  tlsSecretName: ""        # Secret TLS (ex. créé par cert-manager) ; vide = pas de TLS dans l'Ingress
+  annotations: {}

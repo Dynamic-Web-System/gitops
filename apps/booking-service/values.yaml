@@ -1,0 +1,12 @@
+image:
+  repository: ghcr.io/dynamic-web-system/booking-service
+  tag: latest
+env:
+  DB_SCHEMA: bookings
+  KEYCLOAK_URL: http://keycloak:8080/auth
+  KEYCLOAK_REALM: booking
+envFromSecret: booking-secrets
+ingress:
+  enabled: true
+  host: app.group-17-m7011e-ltu.se
+  path: /bookings

@@ -1,0 +1,7 @@
+image:
+  repository: ghcr.io/dynamic-web-system/notification-service
+  tag: latest
+env:
+  DB_SCHEMA: notifications
+envFromSecret: notification-secrets
+# No Ingress, the service only receives RabbitMQ events
