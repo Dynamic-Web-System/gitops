@@ -1,5 +1,5 @@
 apiVersion: v2
 name: microservice
-description: Chart générique pour les services FastAPI (user, resource, booking, notification)
+description: Generic chart for FastAPI services (user, resource, booking, notification)
 type: application
 version: 0.1.0

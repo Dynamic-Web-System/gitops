@@ -15,7 +15,7 @@ spec:
     spec:
       containers:
         - name: keycloak
-          image: quay.io/keycloak/keycloak:26.0   # image officielle ; vérifier/épingler le tag exact
+          image: quay.io/keycloak/keycloak:26.0   # Official image; verify and pin the exact tag
           args: ["start"]
           ports:
             - { name: http, containerPort: 8080 }
@@ -27,8 +27,8 @@ spec:
               valueFrom: { secretKeyRef: { name: pg-app, key: username } }
             - name: KC_DB_PASSWORD
               valueFrom: { secretKeyRef: { name: pg-app, key: password } }
-            - { name: KC_HTTP_RELATIVE_PATH, value: /auth }   # le routage Ingress /auth n'a donc pas besoin de strip
-            - { name: KC_HTTP_ENABLED, value: "true" }        # TLS terminé par Traefik
+            - { name: KC_HTTP_RELATIVE_PATH, value: /auth }   # The /auth Ingress route therefore does not need stripping
+            - { name: KC_HTTP_ENABLED, value: "true" }        # TLS terminated by Traefik
             - { name: KC_PROXY_HEADERS, value: xforwarded }
             - { name: KC_HOSTNAME_STRICT, value: "false" }
           envFrom:
@@ -37,7 +37,7 @@ spec:
           startupProbe:
             tcpSocket: { port: 8080 }
             periodSeconds: 10
-            failureThreshold: 30       # jusqu'à 5 min pour le premier démarrage
+            failureThreshold: 30       # Up to 5 minutes for the first startup
           readinessProbe:
             tcpSocket: { port: 8080 }
             periodSeconds: 10

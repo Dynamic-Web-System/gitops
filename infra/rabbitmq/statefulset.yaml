@@ -18,7 +18,7 @@ spec:
         fsGroup: 999
       containers:
         - name: rabbitmq
-          image: rabbitmq:4-management      # image officielle ; épingler une version précise en production
+          image: rabbitmq:4-management      # Official image; pin an exact version in production
           ports:
             - { name: amqp, containerPort: 5672 }
             - { name: management, containerPort: 15672 }

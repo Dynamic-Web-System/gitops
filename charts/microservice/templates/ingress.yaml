@@ -1,5 +1,5 @@
 {{- if .Values.ingress.enabled }}
-# Traefik retire le préfixe (/bookings, /users...) : les services FastAPI répondent à "/"
+# Traefik removes the prefix (/bookings, /users, ...) so FastAPI services respond at "/"
 apiVersion: traefik.io/v1alpha1
 kind: Middleware
 metadata:

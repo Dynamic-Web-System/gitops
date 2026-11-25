@@ -1,15 +1,15 @@
-# Une seule instance PostgreSQL partagée par tous les services.
-# - base "app", utilisateur "app" (mot de passe : Secret pg-app, créé par scripts/create-secrets.sh)
-# - un schéma par service : users, resources, bookings, notifications, keycloak
-#   (créés une seule fois, à l'initialisation du cluster)
-# Service de connexion en écriture : pg-rw (port 5432).
+# A single PostgreSQL instance shared by all services.
+# - Database "app", user "app" (password: pg-app Secret, created by scripts/create-secrets.sh)
+# - One schema per service: users, resources, bookings, notifications, keycloak
+#   (created once during cluster initialization)
+# Write connection service: pg-rw (port 5432).
 apiVersion: postgresql.cnpg.io/v1
 kind: Cluster
 metadata:
   name: pg
   namespace: app
 spec:
-  instances: 1            # passer à 3 pour de la haute disponibilité
+  instances: 1            # Increase to 3 for high availability
   storage:
     size: 5Gi
   resources:
