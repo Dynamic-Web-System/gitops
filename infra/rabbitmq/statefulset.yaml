@@ -16,6 +16,8 @@ spec:
     spec:
       securityContext:
         fsGroup: 999
+        appArmorProfile:
+          type: Unconfined   #should be temporary: the node's AppArmor profile denies in-container signals
       containers:
         - name: rabbitmq
           image: rabbitmq:4-management      # Official image; pin an exact version in production
