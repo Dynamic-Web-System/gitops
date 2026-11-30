@@ -10,3 +10,6 @@ ingress:
   enabled: true
   host: app.group-17-m7011e-ltu.se
   path: /resources
+  tlsSecretName: app-tls-prod   # Certificate requested by the Keycloak Ingress
+imagePullSecrets:
+  - name: ghcr   # Private GHCR images (Secret created by hand on the VM)
