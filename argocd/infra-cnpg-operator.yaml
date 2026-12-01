@@ -6,6 +6,10 @@ metadata:
   namespace: argocd
   annotations:
     argocd.argoproj.io/sync-wave: "0"
+  # Being removed: with this finalizer, deleting the Application also deletes everything it installed
+  # (operator, CRDs, webhooks). Delete this file in a second commit, once the Cluster "pg" is gone.
+  finalizers:
+    - resources-finalizer.argocd.argoproj.io
 spec:
   project: default
   source:

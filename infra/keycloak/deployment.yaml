@@ -4,7 +4,7 @@ metadata:
   name: keycloak
   namespace: app
 spec:
-  replicas: 1
+  replicas: 0   # TEMPORARY: the node hard-resets while pulling this large image; set back to 1 once the node is fixed
   selector:
     matchLabels:
       app: keycloak
@@ -19,9 +19,10 @@ spec:
           args: ["start"]
           ports:
             - { name: http, containerPort: 8080 }
+            - { name: management, containerPort: 9000 }   # Health endpoints (Keycloak 25+), not exposed by the Service
           env:
             - { name: KC_DB, value: postgres }
-            - { name: KC_DB_URL, value: "jdbc:postgresql://pg-rw:5432/app" }
+            - { name: KC_DB_URL, value: "jdbc:postgresql://postgres:5432/app" }
             - { name: KC_DB_SCHEMA, value: keycloak }
             - name: KC_DB_USERNAME
               valueFrom: { secretKeyRef: { name: pg-app, key: username } }
@@ -31,19 +32,23 @@ spec:
             - { name: KC_HTTP_ENABLED, value: "true" }        # TLS terminated by Traefik
             - { name: KC_PROXY_HEADERS, value: xforwarded }
             - { name: KC_HOSTNAME_STRICT, value: "false" }
+            - { name: KC_HEALTH_ENABLED, value: "true" }       # /health/started, /health/live, /health/ready on port 9000
+            - { name: KC_HTTP_MANAGEMENT_RELATIVE_PATH, value: / }   # Otherwise the management port inherits /auth
           envFrom:
             - secretRef:
                 name: keycloak-admin   # KC_BOOTSTRAP_ADMIN_USERNAME / KC_BOOTSTRAP_ADMIN_PASSWORD
           startupProbe:
-            tcpSocket: { port: 8080 }
+            httpGet: { path: /health/started, port: management }
             periodSeconds: 10
-            failureThreshold: 30       # Up to 5 minutes for the first startup
+            failureThreshold: 60       # Up to 10 minutes for the first startup (slow node)
           readinessProbe:
-            tcpSocket: { port: 8080 }
+            httpGet: { path: /health/ready, port: management }
             periodSeconds: 10
+            timeoutSeconds: 3
           livenessProbe:
-            tcpSocket: { port: 8080 }
-            periodSeconds: 20
+            httpGet: { path: /health/live, port: management }
+            periodSeconds: 30
+            timeoutSeconds: 3
           resources:
             requests: { cpu: 250m, memory: 512Mi }
-            limits: { memory: 1Gi }
+            limits: { memory: 1536Mi }   # "start" rebuilds the server at boot; 1Gi can be tight

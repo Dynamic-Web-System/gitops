@@ -1,0 +1,16 @@
+# SQL run by the postgres image on FIRST start only (empty data directory).
+# A schema added later must be created by hand:
+#   kubectl -n app exec postgres-0 -- psql -U app -d app -c 'CREATE SCHEMA ...'
+apiVersion: v1
+kind: ConfigMap
+metadata:
+  name: postgres-init
+  namespace: app
+data:
+  01-schemas.sql: |
+    -- One schema per service, plus one for Keycloak
+    CREATE SCHEMA IF NOT EXISTS users AUTHORIZATION app;
+    CREATE SCHEMA IF NOT EXISTS resources AUTHORIZATION app;
+    CREATE SCHEMA IF NOT EXISTS bookings AUTHORIZATION app;
+    CREATE SCHEMA IF NOT EXISTS notifications AUTHORIZATION app;
+    CREATE SCHEMA IF NOT EXISTS keycloak AUTHORIZATION app;
