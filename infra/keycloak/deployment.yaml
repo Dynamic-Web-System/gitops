@@ -4,7 +4,7 @@ metadata:
   name: keycloak
   namespace: app
 spec:
-  replicas: 0   # TEMPORARY: the node hard-resets while pulling this large image; set back to 1 once the node is fixed
+  replicas: 1   # Image pre-pulled by hand and verified on the node (node resets during large pulls)
   selector:
     matchLabels:
       app: keycloak
@@ -15,7 +15,7 @@ spec:
     spec:
       containers:
         - name: keycloak
-          image: quay.io/keycloak/keycloak:26.0   # Official image; verify and pin the exact tag
+          image: quay.io/keycloak/keycloak:26.0.8   # Pinned (digest sha256:09a381c715ab...); must match the image pre-pulled on the node
           args: ["start"]
           ports:
             - { name: http, containerPort: 8080 }
