@@ -1,6 +1,6 @@
 image:
   repository: ghcr.io/dynamic-web-system/shareshelf-frontend
-  tag: 57a7db6eea9c1e69499cdd18ae8c0af252211710 # Set by the CI of the shareshelf-frontend repository
+  tag: 77411e344544e4243d6c2e4629dc0e04ef5c48a0 # Set by the CI of the shareshelf-frontend repository
 containerPort: 8080 # nginx (non-root)
 ingress:
   enabled: true
