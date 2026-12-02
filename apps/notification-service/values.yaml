@@ -4,6 +4,6 @@ image:
 env:
   DB_SCHEMA: notifications
 envFromSecret: notification-secrets
-# No Ingress, the service only receives RabbitMQ events
+# No Ingress: it only listens to RabbitMQ
 imagePullSecrets:
-  - name: ghcr   # Private GHCR images (Secret created by hand on the VM)
+  - name: ghcr   # Login for private images

@@ -4,14 +4,14 @@ metadata:
   name: keycloak
   namespace: app
   annotations:
-    cert-manager.io/cluster-issuer: letsencrypt-prod   # The only Ingress that requests the certificate
+    cert-manager.io/cluster-issuer: letsencrypt-prod   # Only this Ingress requests the certificate
 spec:
   tls:
     - hosts:
         - app.group-17-m7011e-ltu.se
-      secretName: app-tls-prod   # Shared with the service Ingresses (ingress.tlsSecretName)
+      secretName: app-tls-prod   # Shared by all routes
   rules:
-    - host: app.group-17-m7011e-ltu.se          # Same host as the services (see apps/*/values.yaml)
+    - host: app.group-17-m7011e-ltu.se
       http:
         paths:
           - path: /auth

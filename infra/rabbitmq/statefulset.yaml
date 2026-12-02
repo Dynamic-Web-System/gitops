@@ -17,16 +17,16 @@ spec:
       securityContext:
         fsGroup: 999
         appArmorProfile:
-          type: Unconfined   #should be temporary: the node's AppArmor profile denies in-container signals
+          type: Unconfined   # The node blocks signals that RabbitMQ needs
       containers:
         - name: rabbitmq
-          image: rabbitmq:4-management      # Official image; pin an exact version in production
+          image: rabbitmq:4-management      # TODO: pin an exact version
           ports:
             - { name: amqp, containerPort: 5672 }
             - { name: management, containerPort: 15672 }
           envFrom:
             - secretRef:
-                name: rabbitmq-credentials  # RABBITMQ_DEFAULT_USER / RABBITMQ_DEFAULT_PASS
+                name: rabbitmq-credentials  # User and password
           readinessProbe:
             exec:
               command: ["rabbitmq-diagnostics", "-q", "ping"]
@@ -43,7 +43,7 @@ spec:
             requests: { cpu: 100m, memory: 256Mi }
             limits: { memory: 512Mi }
           volumeMounts:
-            - { name: data, mountPath: /var/lib/rabbitmq/mnesia }   # Keep .erlang.cookie off the volume: fsGroup would make it group-readable and RabbitMQ refuses to start
+            - { name: data, mountPath: /var/lib/rabbitmq/mnesia }   # Keeps .erlang.cookie off the volume (fsGroup makes RabbitMQ refuse it)
   volumeClaimTemplates:
     - metadata:
         name: data

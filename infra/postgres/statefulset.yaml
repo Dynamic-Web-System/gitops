@@ -1,8 +1,4 @@
-# A single PostgreSQL instance shared by all services (plain StatefulSet, no operator).
-# - Database "app", user "app", password from the pg-app Secret (created outside Git)
-# - One schema per service, created at first start by the postgres-init ConfigMap
-# Note: the data volume uses local-path with reclaim policy Delete. Deleting the PVC
-# data-postgres-0 destroys the data. Backups are manual for now (pg_dump).
+# PostgreSQL shared by all services. Deleting its volume deletes the data.
 apiVersion: apps/v1
 kind: StatefulSet
 metadata:
@@ -10,7 +6,7 @@ metadata:
   namespace: app
 spec:
   serviceName: postgres
-  replicas: 1                # Keep 1: a single node gives no real high availability
+  replicas: 1                # One node, so one instance
   selector:
     matchLabels:
       app: postgres
@@ -21,10 +17,10 @@ spec:
     spec:
       securityContext:
         appArmorProfile:
-          type: Unconfined   # should be temporary: the node's AppArmor profile denies in-container signals (initdb needs them)
+          type: Unconfined   # The node blocks signals that PostgreSQL needs
       containers:
         - name: postgres
-          image: postgres:17-alpine   # Official image; pin an exact version once validated
+          image: postgres:17-alpine   # TODO: pin an exact version
           ports:
             - { name: postgres, containerPort: 5432 }
           env:
@@ -33,7 +29,7 @@ spec:
             - name: POSTGRES_PASSWORD
               valueFrom: { secretKeyRef: { name: pg-app, key: password } }
             - { name: POSTGRES_DB, value: app }
-            - { name: PGDATA, value: /var/lib/postgresql/data/pgdata }   # Subdirectory: initdb wants an empty directory
+            - { name: PGDATA, value: /var/lib/postgresql/data/pgdata }   # Subfolder: must start empty
             - { name: TZ, value: Europe/Stockholm }
           readinessProbe:
             exec:

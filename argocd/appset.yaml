@@ -1,4 +1,4 @@
-# One Application per apps/ directory. one service = one directory
+# Creates one Application per folder in apps/
 apiVersion: argoproj.io/v1alpha1
 kind: ApplicationSet
 metadata:
@@ -15,7 +15,7 @@ spec:
           - path: apps/*
   template:
     metadata:
-      name: '{{path.basename}}'      # = .Release.Name in the chart = name of the k8s Service
+      name: '{{path.basename}}'      # Folder name = Service name
     spec:
       project: default
       sources:
