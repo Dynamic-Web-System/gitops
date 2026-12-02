@@ -5,6 +5,8 @@ metadata:
   namespace: app
 spec:
   replicas: 1
+  strategy:
+    type: Recreate   # Stop the old pod before starting the new one: never two Keycloak JVMs at once
   selector:
     matchLabels:
       app: keycloak
@@ -51,4 +53,4 @@ spec:
             timeoutSeconds: 3
           resources:
             requests: { cpu: 250m, memory: 512Mi }
-            limits: { memory: 1536Mi }
+            limits: { cpu: "1", memory: 1536Mi }   # CPU cap: slower start, smaller load spike on the node
