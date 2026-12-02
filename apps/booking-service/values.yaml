@@ -4,12 +4,12 @@ image:
 env:
   DB_SCHEMA: bookings
   KEYCLOAK_URL: http://keycloak:8080/auth
-  KEYCLOAK_REALM: booking
+  KEYCLOAK_REALM: shareshelf
 envFromSecret: booking-secrets
 ingress:
   enabled: true
   host: app.group-17-m7011e-ltu.se
   path: /bookings
-  tlsSecretName: app-tls-prod   # Certificate requested by the Keycloak Ingress
+  tlsSecretName: app-tls-prod   # Shared HTTPS certificate
 imagePullSecrets:
-  - name: ghcr   # Private GHCR images (Secret created by hand on the VM)
+  - name: ghcr   # Login for private images
