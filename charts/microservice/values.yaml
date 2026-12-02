@@ -2,13 +2,13 @@ replicaCount: 2
 
 image:
   repository: ghcr.io/dynamic-web-system/changeme
-  tag: latest              # Overwritten by CI in apps/<service>/values.yaml
+  tag: latest              # Set by the CI
   pullPolicy: IfNotPresent
-imagePullSecrets: []       # E.g. [{name: ghcr}] if GHCR packages are private
+imagePullSecrets: []       # e.g. [{name: ghcr}]
 
 containerPort: 8000
-env: {}                    # Plain-text variables (key: value)
-envFromSecret: ""          # Name of a Secret whose keys become environment variables
+env: {}                    # Environment variables
+envFromSecret: ""          # Secret loaded as environment variables
 probePath: /healthz
 
 resources:
@@ -17,8 +17,9 @@ resources:
 
 ingress:
   enabled: false
-  className: ""            # Leave empty for the default class (Traefik)
+  className: ""            # Empty = Traefik
   host: app.group-17-m7011e-ltu.se
-  path: /                  # Public prefix removed by Traefik before reaching the service
-  tlsSecretName: ""        # TLS Secret (e.g. created by cert-manager); empty means no TLS in the Ingress
+  path: /                  # Public prefix, removed before reaching the app
+  stripPrefix: true        # false = the app receives the full path
+  tlsSecretName: ""        # Empty = no HTTPS
   annotations: {}

@@ -1,5 +1,6 @@
 {{- if .Values.ingress.enabled }}
-# Traefik removes the prefix (/bookings, /users, ...) so FastAPI services respond at "/"
+{{- if .Values.ingress.stripPrefix }}
+# Removes the prefix (/bookings...) so the app answers on "/"
 apiVersion: traefik.io/v1alpha1
 kind: Middleware
 metadata:
@@ -9,12 +10,15 @@ spec:
     prefixes:
       - {{ .Values.ingress.path | quote }}
 ---
+{{- end }}
 apiVersion: networking.k8s.io/v1
 kind: Ingress
 metadata:
   name: {{ .Release.Name }}
   annotations:
+    {{- if .Values.ingress.stripPrefix }}
     traefik.ingress.kubernetes.io/router.middlewares: {{ .Release.Namespace }}-{{ .Release.Name }}-strip@kubernetescrd
+    {{- end }}
     {{- with .Values.ingress.annotations }}
     {{- toYaml . | nindent 4 }}
     {{- end }}
