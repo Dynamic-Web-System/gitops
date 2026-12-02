@@ -1,0 +1,12 @@
+image:
+  repository: ghcr.io/dynamic-web-system/shareself-frontend
+  tag: pending   # Set by the CI of the shareself-frontend repository
+containerPort: 8080   # nginx (non-root)
+ingress:
+  enabled: true
+  host: app.group-17-m7011e-ltu.se
+  path: /               # Every path not taken by another route
+  stripPrefix: false
+  tlsSecretName: app-tls-prod   # Shared HTTPS certificate
+imagePullSecrets:
+  - name: ghcr   # Login for private images
