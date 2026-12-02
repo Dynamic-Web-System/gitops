@@ -4,7 +4,7 @@ metadata:
   name: keycloak
   namespace: app
 spec:
-  replicas: 1   # Image pre-pulled by hand and verified on the node (node resets during large pulls)
+  replicas: 1
   selector:
     matchLabels:
       app: keycloak
@@ -15,11 +15,11 @@ spec:
     spec:
       containers:
         - name: keycloak
-          image: quay.io/keycloak/keycloak:26.0.8   # Pinned (digest sha256:09a381c715ab...); must match the image pre-pulled on the node
+          image: quay.io/keycloak/keycloak:26.0.8   # Exact version, already on the node
           args: ["start"]
           ports:
             - { name: http, containerPort: 8080 }
-            - { name: management, containerPort: 9000 }   # Health endpoints (Keycloak 25+), not exposed by the Service
+            - { name: management, containerPort: 9000 }   # Health checks
           env:
             - { name: KC_DB, value: postgres }
             - { name: KC_DB_URL, value: "jdbc:postgresql://postgres:5432/app" }
@@ -28,19 +28,19 @@ spec:
               valueFrom: { secretKeyRef: { name: pg-app, key: username } }
             - name: KC_DB_PASSWORD
               valueFrom: { secretKeyRef: { name: pg-app, key: password } }
-            - { name: KC_HTTP_RELATIVE_PATH, value: /auth }   # The /auth Ingress route therefore does not need stripping
-            - { name: KC_HTTP_ENABLED, value: "true" }        # TLS terminated by Traefik
+            - { name: KC_HTTP_RELATIVE_PATH, value: /auth }   # Keycloak answers under /auth
+            - { name: KC_HTTP_ENABLED, value: "true" }        # HTTPS is handled by Traefik
             - { name: KC_PROXY_HEADERS, value: xforwarded }
-            - { name: KC_HOSTNAME_STRICT, value: "false" }
-            - { name: KC_HEALTH_ENABLED, value: "true" }       # /health/started, /health/live, /health/ready on port 9000
-            - { name: KC_HTTP_MANAGEMENT_RELATIVE_PATH, value: / }   # Otherwise the management port inherits /auth
+            - { name: KC_HOSTNAME, value: "https://app.group-17-m7011e-ltu.se/auth" }   # Public URL
+            - { name: KC_HEALTH_ENABLED, value: "true" }       # Health checks on port 9000
+            - { name: KC_HTTP_MANAGEMENT_RELATIVE_PATH, value: / }   # /health, not /auth/health
           envFrom:
             - secretRef:
-                name: keycloak-admin   # KC_BOOTSTRAP_ADMIN_USERNAME / KC_BOOTSTRAP_ADMIN_PASSWORD
+                name: keycloak-admin   # First admin account
           startupProbe:
             httpGet: { path: /health/started, port: management }
             periodSeconds: 10
-            failureThreshold: 60       # Up to 10 minutes for the first startup (slow node)
+            failureThreshold: 60       # Up to 10 min to start
           readinessProbe:
             httpGet: { path: /health/ready, port: management }
             periodSeconds: 10
@@ -51,4 +51,4 @@ spec:
             timeoutSeconds: 3
           resources:
             requests: { cpu: 250m, memory: 512Mi }
-            limits: { memory: 1536Mi }   # "start" rebuilds the server at boot; 1Gi can be tight
+            limits: { memory: 1536Mi }
