@@ -1,0 +1,10 @@
+# Settings of the RabbitMQ chart. Changing a value restarts RabbitMQ.
+image: rabbitmq:4-management  # TODO: pin an exact version
+credentialsSecret: rabbitmq-credentials   # Keys: RABBITMQ_DEFAULT_USER, RABBITMQ_DEFAULT_PASS
+
+resources:
+  requests: { cpu: 100m, memory: 256Mi }
+  limits: { memory: 512Mi }
+
+# Size of the data volume. Cannot be changed on an existing StatefulSet (manual operation on the PVC).
+storage: 1Gi

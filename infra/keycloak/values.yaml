@@ -1,0 +1,25 @@
+# Settings of the Keycloak chart. Changing a value restarts Keycloak (strategy Recreate: a few minutes without login).
+image: quay.io/keycloak/keycloak:26.0.8   # Exact version, already on the node
+
+# Public address: Ingress host, and KC_HOSTNAME = https://<hostname><path> (issuer of the tokens)
+hostname: app.group-17-m7011e-ltu.se
+path: /auth                               # KC_HTTP_RELATIVE_PATH and Ingress path
+
+tls:
+  secretName: app-tls-prod                # Certificate shared by every route of the host
+  clusterIssuer: letsencrypt-prod         # Only this Ingress requests the certificate
+
+database:
+  url: jdbc:postgresql://postgres:5432/keycloak   # Own database
+  secret: pg-keycloak                     # Keys: username, password (own non-superuser role)
+
+adminSecret: keycloak-admin               # Temporary admin account (first start only)
+
+resources:
+  requests: { cpu: 250m, memory: 512Mi }
+  limits: { cpu: "2", memory: 1536Mi }    # CPU cap: slower start, smaller load spike on the node
+
+# Extra environment variables, e.g. memory tuning:
+#   - { name: JAVA_OPTS_KC_HEAP, value: "-XX:MaxRAMPercentage=50 -XX:InitialRAMPercentage=25" }
+#   - { name: KC_CACHE, value: local }
+extraEnv: []

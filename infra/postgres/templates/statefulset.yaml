@@ -3,7 +3,7 @@ apiVersion: apps/v1
 kind: StatefulSet
 metadata:
   name: postgres
-  namespace: app
+  namespace: {{ .Release.Namespace }}
 spec:
   serviceName: postgres
   replicas: 1                # One node, so one instance
@@ -20,7 +20,7 @@ spec:
           type: Unconfined   # The node blocks signals that PostgreSQL needs
       containers:
         - name: postgres
-          image: postgres:17-alpine   # TODO: pin an exact version
+          image: {{ .Values.image }}
           ports:
             - { name: postgres, containerPort: 5432 }
           env:
@@ -32,7 +32,7 @@ spec:
               valueFrom: { secretKeyRef: { name: pg-keycloak, key: password } }
             - { name: POSTGRES_DB, value: app }
             - { name: PGDATA, value: /var/lib/postgresql/data/pgdata }   # Subfolder: must start empty
-            - { name: TZ, value: Europe/Stockholm }
+            - { name: TZ, value: {{ .Values.timezone }} }
           readinessProbe:
             exec:
               command: ["sh", "-c", "pg_isready -U \"$POSTGRES_USER\" -d app"]
@@ -46,8 +46,7 @@ spec:
             periodSeconds: 20
             timeoutSeconds: 5
           resources:
-            requests: { cpu: 200m, memory: 256Mi }
-            limits: { memory: 1Gi }
+            {{- toYaml .Values.resources | nindent 12 }}
           volumeMounts:
             - { name: data, mountPath: /var/lib/postgresql/data }
             - { name: init, mountPath: /docker-entrypoint-initdb.d, readOnly: true }
@@ -62,4 +61,4 @@ spec:
         accessModes: ["ReadWriteOnce"]
         resources:
           requests:
-            storage: 5Gi
+            storage: {{ .Values.storage }}

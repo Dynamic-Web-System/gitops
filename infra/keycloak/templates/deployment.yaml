@@ -2,7 +2,7 @@ apiVersion: apps/v1
 kind: Deployment
 metadata:
   name: keycloak
-  namespace: app
+  namespace: {{ .Release.Namespace }}
 spec:
   replicas: 1
   strategy:
@@ -17,27 +17,30 @@ spec:
     spec:
       containers:
         - name: keycloak
-          image: quay.io/keycloak/keycloak:26.0.8   # Exact version, already on the node
+          image: {{ .Values.image }}
           args: ["start"]
           ports:
             - { name: http, containerPort: 8080 }
             - { name: management, containerPort: 9000 }   # Health checks
           env:
             - { name: KC_DB, value: postgres }
-            - { name: KC_DB_URL, value: "jdbc:postgresql://postgres:5432/keycloak" }   # Own database, default schema "public"
+            - { name: KC_DB_URL, value: {{ .Values.database.url | quote }} }   # Own database, default schema "public"
             - name: KC_DB_USERNAME   # Own non-superuser role, owner of the "keycloak" database
-              valueFrom: { secretKeyRef: { name: pg-keycloak, key: username } }
+              valueFrom: { secretKeyRef: { name: {{ .Values.database.secret }}, key: username } }
             - name: KC_DB_PASSWORD
-              valueFrom: { secretKeyRef: { name: pg-keycloak, key: password } }
-            - { name: KC_HTTP_RELATIVE_PATH, value: /auth }   # Keycloak answers under /auth
+              valueFrom: { secretKeyRef: { name: {{ .Values.database.secret }}, key: password } }
+            - { name: KC_HTTP_RELATIVE_PATH, value: {{ .Values.path }} }   # Keycloak answers under this path
             - { name: KC_HTTP_ENABLED, value: "true" }        # HTTPS is handled by Traefik
             - { name: KC_PROXY_HEADERS, value: xforwarded }
-            - { name: KC_HOSTNAME, value: "https://app.group-17-m7011e-ltu.se/auth" }   # Public URL
+            - { name: KC_HOSTNAME, value: "https://{{ .Values.hostname }}{{ .Values.path }}" }   # Public URL (token issuer)
             - { name: KC_HEALTH_ENABLED, value: "true" }       # Health checks on port 9000
             - { name: KC_HTTP_MANAGEMENT_RELATIVE_PATH, value: / }   # /health, not /auth/health
+            {{- with .Values.extraEnv }}
+            {{- toYaml . | nindent 12 }}
+            {{- end }}
           envFrom:
             - secretRef:
-                name: keycloak-admin   # First admin account
+                name: {{ .Values.adminSecret }}   # First admin account
           startupProbe:
             httpGet: { path: /health/started, port: management }
             periodSeconds: 10
@@ -51,5 +54,4 @@ spec:
             periodSeconds: 30
             timeoutSeconds: 3
           resources:
-            requests: { cpu: 250m, memory: 512Mi }
-            limits: { cpu: "1", memory: 1536Mi }   # CPU cap: slower start, smaller load spike on the node
+            {{- toYaml .Values.resources | nindent 12 }}

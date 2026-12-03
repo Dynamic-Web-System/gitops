@@ -1,0 +1,9 @@
+# Settings of the PostgreSQL chart. Changing a value restarts PostgreSQL (short outage for every service).
+image: postgres:17-alpine     # TODO: pin an exact version (e.g. 17.x-alpine)
+timezone: Europe/Stockholm
+
+resources:
+  requests: { cpu: 200m, memory: 256Mi }
+  limits: { memory: 1Gi }
+
+storage: 5Gi

@@ -5,7 +5,7 @@ apiVersion: v1
 kind: ConfigMap
 metadata:
   name: postgres-init
-  namespace: app
+  namespace: {{ .Release.Namespace }}
 data:
   01-schemas.sql: |
     CREATE SCHEMA IF NOT EXISTS users AUTHORIZATION app;

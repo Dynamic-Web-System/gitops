@@ -2,7 +2,7 @@ apiVersion: apps/v1
 kind: StatefulSet
 metadata:
   name: rabbitmq
-  namespace: app
+  namespace: {{ .Release.Namespace }}
 spec:
   serviceName: rabbitmq
   replicas: 1
@@ -20,13 +20,13 @@ spec:
           type: Unconfined   # The node blocks signals that RabbitMQ needs
       containers:
         - name: rabbitmq
-          image: rabbitmq:4-management      # TODO: pin an exact version
+          image: {{ .Values.image }}
           ports:
             - { name: amqp, containerPort: 5672 }
             - { name: management, containerPort: 15672 }
           envFrom:
             - secretRef:
-                name: rabbitmq-credentials  # User and password
+                name: {{ .Values.credentialsSecret }}  # User and password
           readinessProbe:
             exec:
               command: ["rabbitmq-diagnostics", "-q", "ping"]
@@ -40,8 +40,7 @@ spec:
             periodSeconds: 30
             timeoutSeconds: 10
           resources:
-            requests: { cpu: 100m, memory: 256Mi }
-            limits: { memory: 512Mi }
+            {{- toYaml .Values.resources | nindent 12 }}
           volumeMounts:
             - { name: data, mountPath: /var/lib/rabbitmq/mnesia }   # Keeps .erlang.cookie off the volume (fsGroup makes RabbitMQ refuse it)
   volumeClaimTemplates:
@@ -51,4 +50,4 @@ spec:
         accessModes: ["ReadWriteOnce"]
         resources:
           requests:
-            storage: 1Gi
+            storage: {{ .Values.storage }}

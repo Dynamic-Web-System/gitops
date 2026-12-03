@@ -2,19 +2,19 @@ apiVersion: networking.k8s.io/v1
 kind: Ingress
 metadata:
   name: keycloak
-  namespace: app
+  namespace: {{ .Release.Namespace }}
   annotations:
-    cert-manager.io/cluster-issuer: letsencrypt-prod   # Only this Ingress requests the certificate
+    cert-manager.io/cluster-issuer: {{ .Values.tls.clusterIssuer }}   # Only this Ingress requests the certificate
 spec:
   tls:
     - hosts:
-        - app.group-17-m7011e-ltu.se
-      secretName: app-tls-prod   # Shared by all routes
+        - {{ .Values.hostname }}
+      secretName: {{ .Values.tls.secretName }}   # Shared by all routes
   rules:
-    - host: app.group-17-m7011e-ltu.se
+    - host: {{ .Values.hostname }}
       http:
         paths:
-          - path: /auth
+          - path: {{ .Values.path }}
             pathType: Prefix
             backend:
               service:
