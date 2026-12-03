@@ -28,6 +28,8 @@ spec:
               valueFrom: { secretKeyRef: { name: pg-app, key: username } }
             - name: POSTGRES_PASSWORD
               valueFrom: { secretKeyRef: { name: pg-app, key: password } }
+            - name: KEYCLOAK_DB_PASSWORD   # Read by the init script keycloak.sh (first start only)
+              valueFrom: { secretKeyRef: { name: pg-keycloak, key: password } }
             - { name: POSTGRES_DB, value: app }
             - { name: PGDATA, value: /var/lib/postgresql/data/pgdata }   # Subfolder: must start empty
             - { name: TZ, value: Europe/Stockholm }
