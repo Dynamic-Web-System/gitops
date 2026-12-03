@@ -1,0 +1,7 @@
+# Local chart deployed by Argo CD (Application "postgres", source path infra/postgres).
+apiVersion: v2
+name: postgres
+description: PostgreSQL shared by the services and Keycloak (one database per component)
+type: application
+version: 0.1.0
+appVersion: "17"

@@ -1,0 +1,7 @@
+# Local chart deployed by Argo CD (Application "keycloak", source path infra/keycloak).
+apiVersion: v2
+name: keycloak
+description: Keycloak identity provider, served under /auth
+type: application
+version: 0.1.0
+appVersion: "26.0.8"

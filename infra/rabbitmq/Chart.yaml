@@ -1,0 +1,7 @@
+# Local chart deployed by Argo CD (Application "rabbitmq", source path infra/rabbitmq).
+apiVersion: v2
+name: rabbitmq
+description: RabbitMQ message broker for events between services
+type: application
+version: 0.1.0
+appVersion: "4"
