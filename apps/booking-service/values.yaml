@@ -1,6 +1,6 @@
 image:
   repository: ghcr.io/dynamic-web-system/booking-service
-  tag: 73dffb549906aab023bd55f6364678b011c9868b
+  tag: af341f5be9be51c35ae3a3d2cc77f8f1c463c247
 env:
   DB_SCHEMA: bookings
   KEYCLOAK_URL: http://keycloak:8080/auth
@@ -10,6 +10,6 @@ ingress:
   enabled: true
   host: app.group-17-m7011e-ltu.se
   path: /bookings
-  tlsSecretName: app-tls-prod   # Shared HTTPS certificate
+  tlsSecretName: app-tls-prod # Shared HTTPS certificate
 imagePullSecrets:
-  - name: ghcr   # Login for private images
+  - name: ghcr # Login for private images
