@@ -1,6 +1,6 @@
 image:
   repository: ghcr.io/dynamic-web-system/user-service
-  tag: 73dffb549906aab023bd55f6364678b011c9868b
+  tag: aa4fed7ec41bbface5ea781a8cbb9539ff2bff9a
 env:
   DB_SCHEMA: users
   KEYCLOAK_URL: http://keycloak:8080/auth
@@ -10,6 +10,6 @@ ingress:
   enabled: true
   host: app.group-17-m7011e-ltu.se
   path: /users
-  tlsSecretName: app-tls-prod   # Shared HTTPS certificate
+  tlsSecretName: app-tls-prod # Shared HTTPS certificate
 imagePullSecrets:
-  - name: ghcr   # Login for private images
+  - name: ghcr # Login for private images
