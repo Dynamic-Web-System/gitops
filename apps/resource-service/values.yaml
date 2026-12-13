@@ -1,6 +1,6 @@
 image:
   repository: ghcr.io/dynamic-web-system/resource-service
-  tag: 2026aff222fe59e4d6e1e24dd596728ae076dc2c
+  tag: cb0a3c62c341b8bc5ad7a8071472cac001761c43
 env:
   DB_SCHEMA: resources
   KEYCLOAK_URL: http://keycloak:8080/auth
@@ -16,6 +16,5 @@ ingress:
   tlsSecretName: app-tls-prod # Shared HTTPS certificate
 imagePullSecrets:
   - name: ghcr # Login for private images
-
 metrics:
-  enabled: true   # Prometheus reads /metrics on port 9000
+  enabled: true # Prometheus reads /metrics on port 9000
