@@ -3,6 +3,8 @@ image:
   tag: 73dffb549906aab023bd55f6364678b011c9868b
 env:
   DB_SCHEMA: notifications
+  KEYCLOAK_URL: http://keycloak:8080/auth
+  KEYCLOAK_REALM: shareshelf
 envFromSecret: notification-secrets
 # No Ingress: it only listens to RabbitMQ
 imagePullSecrets:
