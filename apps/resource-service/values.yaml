@@ -5,6 +5,8 @@ env:
   DB_SCHEMA: resources
   KEYCLOAK_URL: http://keycloak:8080/auth
   KEYCLOAK_REALM: shareshelf
+  KEYCLOAK_ISSUER: https://app.group-17-m7011e-ltu.se/auth/realms/shareshelf
+  KEYCLOAK_AUDIENCE: shareshelf-api
   ROOT_PATH: /resources
 envFromSecret: resource-secrets
 ingress:
