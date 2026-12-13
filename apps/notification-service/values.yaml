@@ -1,6 +1,6 @@
 image:
   repository: ghcr.io/dynamic-web-system/notification-service
-  tag: 73dffb549906aab023bd55f6364678b011c9868b
+  tag: 37bc2b57da5c729f6f3d58871fb1f4b22ccf8a00
 env:
   DB_SCHEMA: notifications
   KEYCLOAK_URL: http://keycloak:8080/auth
@@ -8,4 +8,4 @@ env:
 envFromSecret: notification-secrets
 # No Ingress: it only listens to RabbitMQ
 imagePullSecrets:
-  - name: ghcr   # Login for private images
+  - name: ghcr # Login for private images
