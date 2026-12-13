@@ -1,6 +1,6 @@
 image:
   repository: ghcr.io/dynamic-web-system/notification-service
-  tag: 0eb315809a1316461ba0ebceddc10632df58b046
+  tag: cb493d6db1b67c642054907cc834df84b5bbf38e
 env:
   DB_SCHEMA: notifications
   KEYCLOAK_URL: http://keycloak:8080/auth
@@ -11,6 +11,5 @@ envFromSecret: notification-secrets
 # No Ingress: it only listens to RabbitMQ
 imagePullSecrets:
   - name: ghcr # Login for private images
-
 metrics:
-  enabled: true   # Prometheus reads /metrics on port 9000
+  enabled: true # Prometheus reads /metrics on port 9000
