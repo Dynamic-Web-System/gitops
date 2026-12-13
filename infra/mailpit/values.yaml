@@ -1,0 +1,9 @@
+# Settings of the Mailpit chart. Changing a value restarts Mailpit.
+image: axllent/mailpit:v1.35.0
+
+# E-mails are kept in memory only: they are lost when the pod restarts.
+maxMessages: 500
+
+resources:
+  requests: { cpu: 10m, memory: 32Mi }
+  limits: { memory: 128Mi }

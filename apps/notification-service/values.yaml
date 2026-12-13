@@ -5,6 +5,8 @@ env:
   DB_SCHEMA: notifications
   KEYCLOAK_URL: http://keycloak:8080/auth
   KEYCLOAK_REALM: shareshelf
+  SMTP_HOST: mailpit
+  SMTP_PORT: "1025"
 envFromSecret: notification-secrets
 # No Ingress: it only listens to RabbitMQ
 imagePullSecrets:

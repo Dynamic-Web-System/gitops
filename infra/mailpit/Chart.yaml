@@ -1,0 +1,7 @@
+# Local chart deployed by Argo CD (Application "mailpit", source path infra/mailpit).
+apiVersion: v2
+name: mailpit
+description: Mailpit test mail server, catches the e-mails of notification-service
+type: application
+version: 0.1.0
+appVersion: "1.35.0"

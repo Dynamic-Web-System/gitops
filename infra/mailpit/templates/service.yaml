@@ -1,0 +1,12 @@
+# No Ingress: the web UI shows every e-mail, open it with kubectl port-forward.
+apiVersion: v1
+kind: Service
+metadata:
+  name: mailpit
+  namespace: {{ .Release.Namespace }}
+spec:
+  selector:
+    app: mailpit
+  ports:
+    - { name: smtp, port: 1025, targetPort: 1025 }
+    - { name: http, port: 8025, targetPort: 8025 }
