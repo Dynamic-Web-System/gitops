@@ -64,6 +64,7 @@ spec:
             {{- toYaml .Values.kubeStateMetrics.resources | nindent 12 }}
           securityContext:
             runAsNonRoot: true
+            runAsUser: 65534   # nobody: the image names its user, Kubernetes needs the number
             allowPrivilegeEscalation: false
             readOnlyRootFilesystem: true
 ---

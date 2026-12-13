@@ -42,6 +42,7 @@ spec:
             {{- toYaml .Values.prometheus.resources | nindent 12 }}
           securityContext:
             runAsNonRoot: true
+            runAsUser: 65534   # nobody: the image names its user, Kubernetes needs the number
             allowPrivilegeEscalation: false
           volumeMounts:
             - { name: config, mountPath: /etc/prometheus/prometheus.yml, subPath: prometheus.yml }
