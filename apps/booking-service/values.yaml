@@ -1,6 +1,6 @@
 image:
   repository: ghcr.io/dynamic-web-system/booking-service
-  tag: 487acbaee4e983c6a517e9c8e9e1d45302cf4381
+  tag: 5a8c473d3a6541fbea689234938d1b7e75943331
 env:
   DB_SCHEMA: bookings
   KEYCLOAK_URL: http://keycloak:8080/auth
