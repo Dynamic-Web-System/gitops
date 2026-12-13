@@ -7,6 +7,7 @@ env:
   KEYCLOAK_REALM: shareshelf
   KEYCLOAK_ISSUER: https://app.group-17-m7011e-ltu.se/auth/realms/shareshelf
   KEYCLOAK_AUDIENCE: shareshelf-api
+  RESOURCE_SERVICE_URL: http://resource-service
   ROOT_PATH: /bookings
 envFromSecret: booking-secrets
 ingress:
