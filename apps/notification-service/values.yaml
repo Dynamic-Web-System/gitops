@@ -1,6 +1,6 @@
 image:
   repository: ghcr.io/dynamic-web-system/notification-service
-  tag: 5a8c473d3a6541fbea689234938d1b7e75943331
+  tag: 6e25d2771b0a87808012875512d0eb50a793af03
 env:
   DB_SCHEMA: notifications
   KEYCLOAK_URL: http://keycloak:8080/auth
