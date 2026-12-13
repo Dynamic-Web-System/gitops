@@ -6,6 +6,7 @@ env:
   KEYCLOAK_URL: http://keycloak:8080/auth
   KEYCLOAK_REALM: shareshelf
   KEYCLOAK_ISSUER: https://app.group-17-m7011e-ltu.se/auth/realms/shareshelf
+  ROOT_PATH: /users
 envFromSecret: user-secrets
 ingress:
   enabled: true

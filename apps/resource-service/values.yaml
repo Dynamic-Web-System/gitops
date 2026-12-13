@@ -5,6 +5,7 @@ env:
   DB_SCHEMA: resources
   KEYCLOAK_URL: http://keycloak:8080/auth
   KEYCLOAK_REALM: shareshelf
+  ROOT_PATH: /resources
 envFromSecret: resource-secrets
 ingress:
   enabled: true

@@ -5,6 +5,7 @@ env:
   DB_SCHEMA: bookings
   KEYCLOAK_URL: http://keycloak:8080/auth
   KEYCLOAK_REALM: shareshelf
+  ROOT_PATH: /bookings
 envFromSecret: booking-secrets
 ingress:
   enabled: true
