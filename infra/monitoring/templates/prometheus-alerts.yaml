@@ -1,0 +1,8 @@
+apiVersion: v1
+kind: ConfigMap
+metadata:
+  name: prometheus-alerts
+  namespace: {{ .Release.Namespace }}
+data:
+  alerts.yml: |
+{{ .Files.Get "rules/alerts.yml" | indent 4 }}

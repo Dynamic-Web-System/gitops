@@ -1,0 +1,72 @@
+apiVersion: v1
+kind: ConfigMap
+metadata:
+  name: prometheus-config
+  namespace: {{ .Release.Namespace }}
+data:
+  prometheus.yml: |
+    global:
+      scrape_interval: {{ .Values.prometheus.scrapeInterval }}
+      evaluation_interval: 30s
+
+    rule_files:
+      - /etc/prometheus/alerts.yml
+
+    scrape_configs:
+      - job_name: prometheus
+        static_configs:
+          - targets: ['localhost:9090']
+
+      # Pods with the annotation prometheus.io/scrape: "true"
+      - job_name: pods
+        kubernetes_sd_configs:
+          - role: pod
+            namespaces:
+              names: [{{ .Release.Namespace }}]
+        relabel_configs:
+          - source_labels: [__meta_kubernetes_pod_annotation_prometheus_io_scrape]
+            action: keep
+            regex: "true"
+          - source_labels: [__address__, __meta_kubernetes_pod_annotation_prometheus_io_port]
+            regex: ([^:]+)(?::\d+)?;(\d+)
+            replacement: $1:$2
+            target_label: __address__
+          - source_labels: [__meta_kubernetes_pod_annotation_prometheus_io_path]
+            regex: (.+)
+            target_label: __metrics_path__
+          # The pod label "app" (set by charts/microservice) becomes the label "service"
+          - source_labels: [__meta_kubernetes_pod_label_app]
+            target_label: service
+          - source_labels: [__meta_kubernetes_pod_name]
+            target_label: pod
+
+      # CPU and memory of the containers, from the kubelet of the node (cAdvisor)
+      - job_name: cadvisor
+        scheme: https
+        metrics_path: /metrics/cadvisor
+        authorization:
+          credentials_file: /var/run/secrets/kubernetes.io/serviceaccount/token
+        tls_config:
+          insecure_skip_verify: true   # The kubelet uses a self-signed certificate
+        kubernetes_sd_configs:
+          - role: node
+        metric_relabel_configs:
+          # The node runs other groups' pods too: keep only our namespace and the metrics we use
+          - source_labels: [namespace]
+            regex: {{ .Release.Namespace }}
+            action: keep
+          - source_labels: [__name__]
+            regex: container_cpu_usage_seconds_total|container_spec_cpu_(quota|period)|container_memory_working_set_bytes|container_spec_memory_limit_bytes
+            action: keep
+
+      # Pod states (restarts), from kube-state-metrics
+      - job_name: kube-state-metrics
+        static_configs:
+          - targets: ['kube-state-metrics:8080']
+
+      - job_name: rabbitmq
+        metrics_path: {{ .Values.rabbitmq.path }}
+        static_configs:
+          - targets: [{{ .Values.rabbitmq.target | quote }}]
+            labels:
+              service: rabbitmq

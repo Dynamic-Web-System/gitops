@@ -1,0 +1,27 @@
+# Settings of the monitoring chart.
+prometheus:
+  image: prom/prometheus:v2.45.0
+  scrapeInterval: 30s
+  retention: 3d            # History is lost when the pod restarts (emptyDir)
+  retentionSize: 500MB
+  resources:
+    requests: { cpu: 100m, memory: 256Mi }
+    limits: { memory: 512Mi }
+
+grafana:
+  image: grafana/grafana:10.0.0
+  adminSecret: grafana-admin   # Keys: GF_SECURITY_ADMIN_USER, GF_SECURITY_ADMIN_PASSWORD
+  resources:
+    requests: { cpu: 50m, memory: 128Mi }
+    limits: { memory: 256Mi }
+
+kubeStateMetrics:
+  image: registry.k8s.io/kube-state-metrics/kube-state-metrics:v2.13.0
+  resources:
+    requests: { cpu: 10m, memory: 32Mi }
+    limits: { memory: 64Mi }
+
+# Read with the per-object endpoint, which gives one series per queue
+rabbitmq:
+  target: rabbitmq:15692
+  path: /metrics/per-object
