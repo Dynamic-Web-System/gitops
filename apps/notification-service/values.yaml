@@ -11,3 +11,6 @@ envFromSecret: notification-secrets
 # No Ingress: it only listens to RabbitMQ
 imagePullSecrets:
   - name: ghcr # Login for private images
+
+metrics:
+  enabled: true   # Prometheus reads /metrics on port 9000

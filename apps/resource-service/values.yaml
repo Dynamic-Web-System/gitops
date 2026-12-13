@@ -16,3 +16,6 @@ ingress:
   tlsSecretName: app-tls-prod # Shared HTTPS certificate
 imagePullSecrets:
   - name: ghcr # Login for private images
+
+metrics:
+  enabled: true   # Prometheus reads /metrics on port 9000
