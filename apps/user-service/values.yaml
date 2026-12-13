@@ -1,6 +1,6 @@
 image:
   repository: ghcr.io/dynamic-web-system/user-service
-  tag: 5a8c473d3a6541fbea689234938d1b7e75943331
+  tag: 4bbc1a74617e165ba2b796f9c0359b97c1c168f3
 env:
   DB_SCHEMA: users
   KEYCLOAK_URL: http://keycloak:8080/auth
