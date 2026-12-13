@@ -1,6 +1,6 @@
 image:
   repository: ghcr.io/dynamic-web-system/booking-service
-  tag: 1b54a235c42be638a0ede74b32cdd9ca080eab36
+  tag: cb0a3c62c341b8bc5ad7a8071472cac001761c43
 env:
   DB_SCHEMA: bookings
   KEYCLOAK_URL: http://keycloak:8080/auth
@@ -17,6 +17,5 @@ ingress:
   tlsSecretName: app-tls-prod # Shared HTTPS certificate
 imagePullSecrets:
   - name: ghcr # Login for private images
-
 metrics:
-  enabled: true   # Prometheus reads /metrics on port 9000
+  enabled: true # Prometheus reads /metrics on port 9000
