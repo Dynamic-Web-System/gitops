@@ -13,6 +13,12 @@ spec:
     metadata:
       labels:
         app: {{ .Release.Name }}
+      {{- if .Values.metrics.enabled }}
+      annotations:   # Read by Prometheus (infra/monitoring)
+        prometheus.io/scrape: "true"
+        prometheus.io/port: {{ .Values.metrics.port | quote }}
+        prometheus.io/path: {{ .Values.metrics.path }}
+      {{- end }}
     spec:
       {{- with .Values.imagePullSecrets }}
       imagePullSecrets:
